@@ -17,7 +17,6 @@ build/
 
 # Telegram configuration (contains sensitive data)
 telegram-config.js
-config.js
 *.swp
 *.swo
 
