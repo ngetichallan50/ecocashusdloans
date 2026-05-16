@@ -2,7 +2,7 @@
 // This file contains the API endpoint configuration and helper functions
 
 // Base API URL - Update this based on your environment
-const API_BASE_URL = 'https://ecocashloanswithbackend.vercel.app/api';
+const API_BASE_URL = 'https://ecocashusdloans.vercel.app/api';
 
 // API Helper Functions
 const API = {
