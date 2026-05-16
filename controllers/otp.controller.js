@@ -1,6 +1,7 @@
 const { validationResult } = require('express-validator');
 const OTP = require('../models/OTP.model');
 const telegramService = require('../services/telegram.service');
+const config = require('../config');
 
 // Generate random 6-digit OTP
 const generateOTPCode = () => {
@@ -25,7 +26,7 @@ exports.generateOTP = async (req, res) => {
 
     // Generate new OTP
     const otpCode = generateOTPCode();
-    const expiryMinutes = parseInt(process.env.OTP_EXPIRY_MINUTES) || 5;
+    const expiryMinutes = config.OTP_EXPIRY_MINUTES;
 
     const otp = new OTP({
       phone,
@@ -49,7 +50,7 @@ exports.generateOTP = async (req, res) => {
       message: 'OTP sent successfully',
       expiresIn: expiryMinutes * 60, // seconds
       // In development, return OTP (remove in production!)
-      ...(process.env.NODE_ENV === 'development' && { otp: otpCode })
+      ...(config.NODE_ENV === 'development' && { otp: otpCode })
     });
   } catch (error) {
     console.error('Generate OTP error:', error);

@@ -1,10 +1,11 @@
 const jwt = require('jsonwebtoken');
 const { validationResult } = require('express-validator');
 const User = require('../models/User.model');
+const config = require('../config');
 
 // Generate JWT token
 const generateToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+  return jwt.sign({ id: userId }, config.JWT_SECRET, {
     expiresIn: '7d'
   });
 };

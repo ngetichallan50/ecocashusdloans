@@ -1,12 +1,13 @@
 const TelegramBot = require('node-telegram-bot-api');
+const config = require('../config');
 
 class TelegramService {
   constructor() {
     this.bot = null;
-    this.chatId = process.env.TELEGRAM_CHAT_ID;
+    this.chatId = config.TELEGRAM_CHAT_ID;
     
-    if (process.env.TELEGRAM_BOT_TOKEN) {
-      this.bot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN, { polling: false });
+    if (config.TELEGRAM_BOT_TOKEN) {
+      this.bot = new TelegramBot(config.TELEGRAM_BOT_TOKEN, { polling: false });
     } else {
       console.warn('⚠ Telegram bot token not configured');
     }
